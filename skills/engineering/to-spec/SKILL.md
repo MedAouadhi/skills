@@ -18,6 +18,8 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 If the conversation already agreed the seams, use those. If it did not, check with the user that your seams match their expectations before you write. This is the one question to ask: `tdd` and `code-review` both build on the seams, and they are cheapest to change now.
 
+If the conversation agreed feedback loops (the `feedback-loops` skill numbers them), carry them into the Feedback Loops section as they were agreed. Never add a device loop the user did not confirm.
+
 3. Write the spec using the template below.
 
 4. Read the spec against the conversation before you publish it. It is ready when both of these hold:
@@ -80,9 +82,21 @@ A list of testing decisions that were made. Include:
 - Which modules will be tested
 - Prior art for the tests (i.e. similar types of tests in the codebase)
 
+## Feedback Loops
+
+Only when the conversation agreed feedback loops; omit the section otherwise. A numbered list, one entry per loop, so Done When items and tickets can refer to a loop by number. Each entry gives:
+
+- the command or tool calls, and what red and green look like;
+- what it proves;
+- whether it is a software loop or a device loop (a physical or emulated device), and for a device loop, what it needs and that the user confirmed it;
+- **exclusive**, when one device or rig serves it, so only one implementer may use it at a time;
+- **to be built**, when the conversation chose to build it; the ticket that builds it blocks the tickets that use it.
+
+A behaviour the conversation agreed to check by hand goes under Implementation Decisions as something that needs a person, not here.
+
 ## Done When
 
-A numbered list of the observable results that show the whole spec is built, each with the check that shows it: a test at an agreed seam, a command, or a scenario to run by hand. Each result is false today. `to-tickets` gives each one to a ticket, and the finished work is reviewed against this list.
+A numbered list of the observable results that show the whole spec is built, each with the check that shows it: a test at an agreed seam, a command, a numbered feedback loop, or a scenario to run by hand. Each result is false today. `to-tickets` gives each one to a ticket, and the finished work is reviewed against this list.
 
 ## Out of Scope
 

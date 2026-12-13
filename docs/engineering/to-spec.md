@@ -37,6 +37,8 @@ Before it writes anything, `to-spec` sketches the **seams** where the feature wi
 
 Other skills use those agreed seams later. [tdd](https://aihero.dev/skills-tdd) works only at seams you agreed in advance. [code-review](https://aihero.dev/skills-code-review) reviews the diff against the spec, so a seam nobody agreed to shows up as a review finding. Both connections go through this document. That is why you should take the seam conversation seriously here, and not leave it for implementation.
 
+When the grilling ran [feedback-loops](https://aihero.dev/skills-feedback-loops), the spec also gets a **Feedback Loops** section: each agreed loop, numbered, with what it proves, whether it touches a device, and whether only one implementer may use it at a time. Done When items name the loop that checks them. `to-spec` never adds a device loop that you did not confirm, and the section is absent when no loops were agreed.
+
 ## Common questions
 
 **Where did `/to-prd` go?**
