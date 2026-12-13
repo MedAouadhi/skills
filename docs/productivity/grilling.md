@@ -24,7 +24,9 @@ The skill rests on three ideas.
 
 The **design tree** is the model of the subject: decisions with decisions hanging off them. The **frontier** is the set of decisions whose prerequisites are all settled: the only questions the agent can ask yet. A **round** is one frontier, asked in full and answered in full.
 
-Inside a round, every question has a fixed format: numbered and titled behind a `❓`, then the body, then the agent's recommended answer alone on a `➡️` line. This format lets you answer a round by number ("1 yes, 2 the second option, 3 no, here's why") instead of by quoting questions back. The format has one known problem. The recommendation sometimes argues *against* the question as it was worded, so agreeing with the recommendation means answering "no" to the question. When that happens, answer the recommendation and say so.
+Inside a round, every question arrives as a multiple-choice dialog (Claude Code's `AskUserQuestion` tool): a short title, the question with what you need to decide it, and two to four answers with the agent's recommendation first, marked *(Recommended)*. You answer by picking, or by choosing *Other* and typing your own answer. One dialog holds four questions, so a bigger round arrives as several dialogs in a row. Picking removes the old problem of answering by number, where agreeing with a recommendation that argued against the question as worded meant answering "no".
+
+Where the agent has no such tool, the round comes as text instead: numbered, titled questions, each followed by the recommended answer on its own line, worded so "yes" accepts it.
 
 The other half of the design is the split between facts and decisions. Facts are the skill's own job. When a frontier question needs something the [environment](https://www.aihero.dev/ai-coding-dictionary/environment) can settle, the agent dispatches a [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) to find out rather than asking you. Decisions are yours, and the agent must wait for them. An agent running `grilling` that answers its own decisions has broken the skill. The session ends when the frontier is empty. The agent then waits for you to confirm a shared understanding before it acts on what you agreed.
 
@@ -49,7 +51,7 @@ Yes, and a large part of the audience does. Add this to your global `CLAUDE.md`:
 When grilling, ask one question at a time.
 ```
 
-Not everyone prefers the round-based default. Users who read slowly, who work in a second language, or who use the sequential format to help them focus report that one question at a time works better for them. The opt-out is a supported setting, not a workaround.
+The agent then puts one question in each dialog. Not everyone prefers the round-based default. Users who read slowly, who work in a second language, or who use the sequential format to help them focus report that one question at a time works better for them. The opt-out is a supported setting, not a workaround.
 
 **Where did `/batch-grill-me` go?**
 Into this skill. Round-based questioning shipped briefly as a separate skill, then moved into `grilling` itself, so everything built on the primitive (`grill-me`, `grill-with-docs`, `triage`, `wayfinder`) got it at once. There is no `batch-grill-me` to install, and no separate sequential skill either; the `CLAUDE.md` line above is the way back to one-at-a-time.
@@ -74,11 +76,11 @@ This is a real bug, still unfixed, and users report it across [harnesses](https:
 
 ## It's working if
 
-- A round arrives as a numbered list, each question with its recommendation on a separate `➡️` line, and you can answer the whole round by number.
+- A round arrives as question dialogs, each with the recommended answer first and marked *(Recommended)*, and you answer by picking.
 - Nothing in a round needs another question in the same round answered first.
 - Later rounds ask things the first round could not have asked.
 - It goes and looks facts up (reading files, dispatching a sub-agent) rather than asking you something it could have found out.
-- It stops at the end and asks you to confirm the understanding is shared, instead of starting work.
+- It stops at the end and asks you, in a dialog, to confirm the understanding is shared, instead of starting work.
 - Question count stays high while round count stays low.
 
 ## Where it fits
