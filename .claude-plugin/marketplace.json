@@ -1,16 +1,16 @@
 {
-  "name": "mattpocock",
+  "name": "medaouadhi",
   "owner": {
-    "name": "Matt Pocock",
-    "url": "https://www.aihero.dev"
+    "name": "MedAouadhi",
+    "url": "https://github.com/MedAouadhi"
   },
-  "description": "Matt Pocock's skills for real engineering, as an installable Claude Code plugin.",
+  "description": "MedAouadhi's fork of Matt Pocock's skills for real engineering, as an installable Claude Code plugin.",
   "plugins": [
     {
-      "name": "mattpocock-skills",
+      "name": "medaouadhi-skills",
       "source": "./",
       "version": "1.3.2",
-      "description": "Matt Pocock's agent skills for real engineering (grilling, spec/ticket flows, TDD, code review, domain modelling and more).",
+      "description": "A fork of Matt Pocock's agent skills for real engineering (grilling, spec/ticket flows, TDD, code review, domain modelling and more).",
       "category": "engineering",
       "keywords": [
         "engineering",
