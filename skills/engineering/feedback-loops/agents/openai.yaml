@@ -1,0 +1,3 @@
+interface:
+  display_name: "Feedback Loops"
+  short_description: "Find the loops agents run to check their work"

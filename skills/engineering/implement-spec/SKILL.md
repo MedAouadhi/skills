@@ -26,7 +26,7 @@ Ask each implementer to report what it changed, each check it ran with its resul
 
 ## Steps
 
-1. Read the spec and tickets to understand the task graph. A ticket that needs a person is not yours to build: leave it, and count the tickets it blocks as blocked.
+1. Read the spec and tickets to understand the task graph. A ticket that needs a person is not yours to build: leave it, and count the tickets it blocks as blocked. If the spec has a Feedback Loops section, note which loops are **exclusive**.
 
 2. Create a **notes directory** outside the repo that every subagent can read and write. Each subagent reads it before starting and adds what a later subagent would need: a name others must share, a gotcha, a choice it made where the spec left one open.
 
@@ -37,11 +37,13 @@ Ask each implementer to report what it changed, each check it ran with its resul
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
    - calls the Skill tool with `tdd` to build the ticket, at the seams the spec agreed;
+   - runs the spec's feedback loops that cover its ticket itself, as it builds, not only at the end;
+   - holds an **exclusive** loop only while running it: it takes the loop by creating a lock file named for the loop in the notes directory, waits while another implementer's lock is there and keeps building against its software loops meanwhile, and deletes its lock as soon as the run ends;
    - stays inside its ticket, and writes what it finds outside it to the notes directory, because another implementer may be changing that code at the same time;
    - reports what it found, without building something else, when the ticket cannot be built as written (it contradicts the spec or the code, or a criterion cannot be met);
    - merges the integration branch tip into its own branch before reporting done
 
-5. Once an **implementer subagent** reports done, merge its branch into the integration branch and run the checks there: the ones the ticket's acceptance criteria name, and the project's usual ones. If the merge conflicts or a check fails, send the exact failure (the command and its output) to a fresh implementer for that ticket. After two failed attempts, treat the ticket as blocked.
+5. Once an **implementer subagent** reports done, merge its branch into the integration branch and run the checks there: the ones the ticket's acceptance criteria name, the feedback loops they point at (taking an exclusive loop's lock like any implementer), and the project's usual ones. Delete any lock a finished implementer left behind. If the merge conflicts or a check fails, send the exact failure (the command and its output) to a fresh implementer for that ticket. After two failed attempts, treat the ticket as blocked.
 
 6. For a blocked ticket, comment what was found on the ticket, leave it open, and carry on with every ticket that does not depend on it.
 

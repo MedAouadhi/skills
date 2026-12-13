@@ -5,3 +5,5 @@ disable-model-invocation: true
 ---
 
 Call the Skill tool twice, for "grilling" and "domain-modeling".
+
+Once the grilling frontier is empty, call the Skill tool with "feedback-loops". It decides for itself whether the plan needs it.

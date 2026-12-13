@@ -10,6 +10,8 @@ If the user passes a ticket reference, fetch it (and its spec, if any) from the 
 
 Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
+If the spec has a Feedback Loops section, run the loops that cover the work yourself as you build, not only at the end.
+
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
 Once done, commit your work to the current branch.
